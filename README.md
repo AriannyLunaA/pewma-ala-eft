@@ -1,34 +1,64 @@
-# pewma-ala-eft
-Scrip de arranque.
+# Pewma Arcade — Arquitectura Cloud Altamente Disponible en AWS
 
-Plataforma cloud de 3 capas para lanzamiento de Pewma Arcade. 
-Arianny Luna Aquino. pewma-ala
+* **Autora:** Arianny Luna Aquino
+* **Asignatura:** CCY0010 — Soluciones Cloud (Evaluación Final Transversal)
+* **Plataforma:** AWS Academy Learner Lab · Región `us-east-1` (Norte de Virginia)
+* **Prefijos de recursos:** `pewma-al-` (capa de red y base de datos) y `pewma-ala-` (capa de cómputo, balanceo, seguridad de aplicación y almacenamiento S3)
 
-#Red (Amazon VPC)
-VPC:pewma-al-vpc (vpc-02489ffb4d0668a5a, CIDR 10.0.0.0/16)
+---
 
-Subredes públicas: pewma-al-subnet-public1-us-east-1a (10.0.0.0/20) y pewma-al-subnet-public2-us-east-1b (10.0.16.0/20)
+## 1. Descripción de la Plataforma
 
-Subredes privadas: pewma-al-subnet-private1-us-east-1a (10.0.128.0/20) y pewma-al-subnet-private2-us-east-1b (10.0.144.0/20)
+**Pewma Arcade** es la plataforma web de lanzamiento (versión 1.0) de **Pewma Games SpA**, diseñada sobre una **arquitectura de tres capas** altamente disponible, tolerante a fallos y escalable horizontalmente en **Amazon Web Services (AWS)**:
 
-Tablas de enrutamiento: pewma-al-rtb-public, pewma-al-rtb-private1-us-east-1a y pewma-al-rtb-private2-us-east-1b
+1. **Capa Web / Entrada:** Un Application Load Balancer público (`pewma-ala-alb`) distribuye el tráfico HTTP entre dos zonas de disponibilidad (`us-east-1a` y `us-east-1b`).
+2. **Capa de Aplicación / Cómputo:** Un Auto Scaling Group (`pewma-ala-asg`) gestiona instancias EC2 (`pewma-ala-arcade`) en subredes públicas que ejecutan Apache (`httpd`) con el juego 2048 y registran cada arranque en la base de datos.
+3. **Capa de Datos y Almacenamiento:** Una base de datos relacional Amazon RDS PostgreSQL Multi-AZ (`pewma-al-db`) aislada en subredes privadas (*Kuyen*), complementada con un bucket privado en Amazon S3 (`pewma-ala-arcade`) para los archivos del juego y AWS Secrets Manager para la gestión segura de credenciales.
 
-Conectividad: Internet Gateway (pewma-al-igw) y VPC Gateway Endpoint hacia S3 (pewma-al-vpce-s3)
+---
 
-#Seguridad (Security Groups)
+## 2. Archivos Incluidos en el Repositorio
 
-Balanceador: pewma-al-sg-alb (HTTP puerto 80 desde 0.0.0.0/0)
+* `README.md`: Documentación general de la plataforma, identificación, convenciones de nomenclatura, inventario de recursos y flujos de red.
+* `user-data.sh`: Script de aprovisionamiento automático ejecutado por las instancias EC2 al iniciar.
+* `arquitectura-pewma-arcade.png`: Diagrama de arquitectura de tres capas exportado en alta resolución.
+* `arquitectura-pewma-arcade.drawio`: Archivo fuente editable del diagrama de arquitectura.
 
-Instancias web: pewma-al-sg-app (HTTP puerto 80 solo desde pewma-al-sg-alb)
+---
 
-Base de datos: pewma-al-sg-db (PostgreSQL puerto 5432 solo desde pewma-al-sg-app)
+## 3. Inventario de Recursos Desplegados (`us-east-1`)
 
-#Datos y Almacenamiento
+| Capa / Servicio | Nombre del Recurso | Especificación / CIDR | Descripción |
+| :--- | :--- | :--- | :--- |
+| **Red (VPC)** | `pewma-al-vpc` | `10.0.0.0/16` | Red virtual privada aislada |
+| **Subred Pública 1** | `pewma-al-subnet-public1-us-east-1a` | `10.0.0.0/20` (`us-east-1a`) | Aloja nodo ALB y EC2 con IPv4 pública |
+| **Subred Pública 2** | `pewma-al-subnet-public2-us-east-1b` | `10.0.16.0/20` (`us-east-1b`) | Aloja nodo ALB y EC2 con IPv4 pública |
+| **Subred Privada 1** | `pewma-al-subnet-private1-us-east-1a` | `10.0.128.0/20` (`us-east-1a`) | Capa de datos aislada sin salida a Internet |
+| **Subred Privada 2** | `pewma-al-subnet-private2-us-east-1b` | `10.0.144.0/20` (`us-east-1b`) | Capa de datos aislada sin salida a Internet |
+| **Internet Gateway** | `pewma-al-igw` | Adjunto a `pewma-al-vpc` | Entrada y salida hacia Internet |
+| **Tabla Rutas Pública** | `pewma-al-rtb-public` | `0.0.0.0/0 -> pewma-al-igw` | Asociada a ambas subredes públicas |
+| **Tablas Rutas Privadas** | `pewma-al-rtb-private1-us-east-1a`<br>`pewma-al-rtb-private2-us-east-1b` | Rutas locales + `pewma-al-vpce-s3` | Sin ruta `0.0.0.0/0` (aislamiento total) |
+| **VPC Endpoint S3** | `pewma-al-vpce-s3` | Gateway (`com.amazonaws.us-east-1.s3`) | Asociado a las 2 tablas de rutas privadas |
+| **Load Balancer** | `pewma-ala-alb` | Application Load Balancer (IPv4) | *Internet-facing*, listener `HTTP 80` |
+| **Target Group** | `pewma-ala-tg` | Instancias, `HTTP 80` | Health check `GET /` cada `30 s` |
+| **Launch Template** | `pewma-ala-lt` | `t3.micro` · Amazon Linux 2023 | Incluye `user-data.sh` y `LabInstanceProfile` |
+| **Auto Scaling Group** | `pewma-ala-asg` | Mín: `2` · Deseada: `2` · Máx: `4` | Escalado *Target Tracking* CPU al `50%` |
+| **Cómputo EC2** | `pewma-ala-arcade` (*Trapial*) | `t3.micro` · IPv4 pública | Apache `httpd` + cliente `psql` + AWS CLI |
+| **DB Subnet Group** | `pewma-al-db-subnets` | Subredes privadas `1a` y `1b` | Segmento de red para RDS Multi-AZ |
+| **Base de Datos RDS** | `pewma-al-db` | PostgreSQL · `db.t3.micro` · Multi-AZ | Almacenamiento `gp3` `20 GiB` cifrado, retención 7 días |
+| **Almacenamiento S3** | `pewma-ala-arcade` | Bucket privado + Versionado | *Block Public Access* activo, sin bucket policy |
+| **Seguridad e IAM** | `LabInstanceProfile` / Secrets Manager | Rol `LabRole` + secreto RDS | Acceso sin credenciales estáticas en código |
 
-DB Subnet Group: pewma-al-db-subnets (asociado a private1 y private2)
+---
 
-Base de datos RDS: pewma-al-db (PostgreSQL Multi-AZ, db.t3.micro, 20 GiB gp3 cifrado)
+## 4. Seguridad Encadenada y Flujos de Red
 
-Secreto de credenciales: rds!db-155ff0ae-ab37-4570-9280-5f2d09e24b3f-ecmbtQ en AWS Secrets Manager
-
-Bucket S3 privado: pewma-ala-arcade (con bloqueo de acceso público y versionado habilitado)   
+1. **Seguridad por capas (Security Groups encadenados):**
+   * `pewma-ala-sg-alb`: Permite tráfico `HTTP (TCP 80)` desde `0.0.0.0/0` hacia el balanceador.
+   * `pewma-ala-sg-app`: Permite tráfico `HTTP (TCP 80)` únicamente desde `pewma-ala-sg-alb`.
+   * `pewma-al-sg-db`: Permite conexiones `PostgreSQL (TCP 5432)` únicamente desde `pewma-ala-sg-app`, dejando la base de datos completamente inaccesible desde Internet.
+2. **Aprovisionamiento al arrancar (`user-data.sh`):**
+   * Cada instancia EC2 descarga los archivos del juego desde `s3://pewma-ala-arcade` (`HTTPS / TCP 443` a través de `pewma-al-igw` según la tabla pública `pewma-al-rtb-public`), recupera la contraseña de PostgreSQL en memoria desde **AWS Secrets Manager** usando `LabInstanceProfile` y registra su arranque en `pewma-al-db` (`TCP 5432`).
+3. **Alta disponibilidad y evolución propuesta:**
+   * `pewma-al-db` mantiene replicación síncrona Multi-AZ con conmutación automática ante fallos, mientras que `pewma-ala-asg` reemplaza automáticamente cualquier instancia no saludable.
+   * Como mejora futura (*Parte E.4*), se proyecta incorporar **Amazon CloudFront** (*Mawün*) con **Origin Access Control (OAC)** delante de `pewma-ala-alb` y `pewma-ala-arcade` (S3) para reducir latencia en ubicaciones de borde.
