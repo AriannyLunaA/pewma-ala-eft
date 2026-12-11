@@ -1,1 +1,207 @@
-
+<mxfile host="app.diagrams.net">
+<diagram id="pewma-arq" name="Arquitectura Pewma Games">
+<mxGraphModel dx="2269" dy="1969" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1400" math="0" shadow="0">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#444444;fontSize=11;" value="<b style="font-size:13px">Pewma Arcade</b><br>Plataforma del lanzamiento<br>Arquitectura de 3 capas<br>Prefijo: pewma-ala-" vertex="1">
+<mxGeometry height="100" width="125" x="20" y="20" as="geometry"/>
+</mxCell>
+<mxCell id="cloud" parent="1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;fontColor=#232F3E;dashed=0;outlineConnect=0;html=1;whiteSpace=wrap;fontSize=11;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;verticalAlign=top;align=left;spacingLeft=30;" value="AWS Cloud" vertex="1">
+<mxGeometry height="1115" width="1720" x="150" y="20" as="geometry"/>
+</mxCell>
+<mxCell id="region" parent="1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#147EBA;fillColor=none;fontColor=#147EBA;dashed=1;outlineConnect=0;html=1;whiteSpace=wrap;fontSize=11;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;verticalAlign=top;align=left;spacingLeft=30;" value="Región us-east-1 (Norte de Virginia)" vertex="1">
+<mxGeometry height="1050" width="1510" x="340" y="60" as="geometry"/>
+</mxCell>
+<mxCell id="vpc" parent="1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=none;fontColor=#8C4FFF;dashed=0;outlineConnect=0;html=1;whiteSpace=wrap;fontSize=11;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;verticalAlign=top;align=left;spacingLeft=30;" value="VPC pewma-al-vpc · 10.0.0.0/16" vertex="1">
+<mxGeometry height="960" width="1040" x="370" y="110" as="geometry"/>
+</mxCell>
+<mxCell id="aza" parent="1" style="fillColor=none;strokeColor=#5A6C86;dashed=1;fontColor=#5A6C86;html=1;whiteSpace=wrap;fontSize=11;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;verticalAlign=top;align=left;spacingLeft=10;" value="Zona de disponibilidad us-east-1a" vertex="1">
+<mxGeometry height="890" width="450" x="470" y="160" as="geometry"/>
+</mxCell>
+<mxCell id="azb" parent="1" style="fillColor=none;strokeColor=#5A6C86;dashed=1;fontColor=#5A6C86;html=1;whiteSpace=wrap;fontSize=11;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;verticalAlign=top;align=left;spacingLeft=10;" value="Zona de disponibilidad us-east-1b" vertex="1">
+<mxGeometry height="890" width="450" x="940" y="160" as="geometry"/>
+</mxCell>
+<mxCell id="pub_a" parent="1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#7AA116;fillColor=#F2F6E8;fontColor=#248814;dashed=0;outlineConnect=0;html=1;whiteSpace=wrap;fontSize=11;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;verticalAlign=top;align=left;spacingLeft=30;" value="Subred pública · pewma-al-subnet-public1-us-east-1a<br>10.0.0.0/20" vertex="1">
+<mxGeometry height="500" width="420" x="485" y="200" as="geometry"/>
+</mxCell>
+<mxCell id="pub_b" parent="1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#7AA116;fillColor=#F2F6E8;fontColor=#248814;dashed=0;outlineConnect=0;html=1;whiteSpace=wrap;fontSize=11;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;verticalAlign=top;align=left;spacingLeft=30;" value="Subred pública · pewma-al-subnet-public2-us-east-1b<br>10.0.16.0/20" vertex="1">
+<mxGeometry height="500" width="420" x="955" y="200" as="geometry"/>
+</mxCell>
+<mxCell id="prv_a" parent="1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EBA;fillColor=#E6F2F8;fontColor=#147EBA;dashed=0;outlineConnect=0;html=1;whiteSpace=wrap;fontSize=11;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;verticalAlign=top;align=left;spacingLeft=30;" value="Subred privada · pewma-ala-subnet-private1-us-east-1a<br>10.0.128.0/20 · capa de datos (Kuyen)" vertex="1">
+<mxGeometry height="290" width="420" x="485" y="740" as="geometry"/>
+</mxCell>
+<mxCell id="prv_b" parent="1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EBA;fillColor=#E6F2F8;fontColor=#147EBA;dashed=0;outlineConnect=0;html=1;whiteSpace=wrap;fontSize=11;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;verticalAlign=top;align=left;spacingLeft=30;" value="Subred privada · pewma-ala-subnet-private2-us-east-1b<br>10.0.144.0/20 · capa de datos (Kuyen)" vertex="1">
+<mxGeometry height="290" width="420" x="955" y="740" as="geometry"/>
+</mxCell>
+<mxCell id="rt_a" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#444444;" value="Tabla: pewma-ala-rtb-public<br>0.0.0.0/0 → pewma-ala-igw" vertex="1">
+<mxGeometry height="36" width="190" x="495" y="655" as="geometry"/>
+</mxCell>
+<mxCell id="rt_b" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#444444;" value="Tabla: pewma-ala-rtb-public<br>0.0.0.0/0 → pewma-ala-igw" vertex="1">
+<mxGeometry height="36" width="190" x="965" y="655" as="geometry"/>
+</mxCell>
+<mxCell id="rp_a" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#444444;" value="pewma-ala-rtb-private1-us-east-1a: local + S3 → vpce-s3<br>(sin ruta al Internet Gateway)" vertex="1">
+<mxGeometry height="34" width="400" x="495" y="994" as="geometry"/>
+</mxCell>
+<mxCell id="rp_b" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#444444;" value="pewma-ala-rtb-private2-us-east-1b: local + S3 → vpce-s3<br>(sin ruta al Internet Gateway)" vertex="1">
+<mxGeometry height="34" width="400" x="965" y="994" as="geometry"/>
+</mxCell>
+<mxCell id="sgalb" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#DD3522;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=8;fontColor=#DD3522;fontSize=11;fontStyle=1;" value="pewma-ala-sg-alb · HTTP 80 desde 0.0.0.0/0" vertex="1">
+<mxGeometry height="115" width="870" x="495" y="250" as="geometry"/>
+</mxCell>
+<mxCell id="alb" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_load_balancing;fillColor=#8C4FFF;" value="pewma-ala-alb" vertex="1">
+<mxGeometry height="56" width="56" x="540" y="278" as="geometry"/>
+</mxCell>
+<mxCell id="tg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#8C4FFF;fontSize=10;" value="<b>pewma-ala-tg</b><br>health check HTTP GET / · cada 30 s" vertex="1">
+<mxGeometry height="56" width="200" x="830" y="285" as="geometry"/>
+</mxCell>
+<mxCell id="asg" parent="1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_auto_scaling_group;grStroke=1;strokeColor=#D86613;fillColor=none;fontColor=#D86613;dashed=1;outlineConnect=0;html=1;whiteSpace=wrap;fontSize=11;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;verticalAlign=bottom;align=left;spacingLeft=10;spacingBottom=2;" value="<b>Auto Scaling Group · pewma-ala-asg</b><br>mín 2 · deseada 2 · máx 4 · Target tracking CPU 50 %" vertex="1">
+<mxGeometry height="250" width="880" x="490" y="395" as="geometry"/>
+</mxCell>
+<mxCell id="sgapp_a" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#DD3522;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=8;fontColor=#DD3522;fontSize=11;fontStyle=1;" value="pewma-ala-sg-app · HTTP 80 solo desde sg-alb" vertex="1">
+<mxGeometry height="170" width="380" x="505" y="430" as="geometry"/>
+</mxCell>
+<mxCell id="sgapp_b" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#DD3522;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=8;fontColor=#DD3522;fontSize=11;fontStyle=1;" value="pewma-al-sg-app · HTTP 80 solo desde sg-alb" vertex="1">
+<mxGeometry height="170" width="380" x="975" y="430" as="geometry"/>
+</mxCell>
+<mxCell id="ec2_a" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fillColor=#ED7100;" value="pewma-al-arcade (Trapial)<br>t3.micro · Amazon Linux 2023<br>IP pública · LabInstanceProfile" vertex="1">
+<mxGeometry height="56" width="56" x="667" y="462" as="geometry"/>
+</mxCell>
+<mxCell id="ec2_b" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fillColor=#ED7100;" value="pewma-ala-arcade (Trapial)<br>t3.micro · Amazon Linux 2023<br>IP pública · LabInstanceProfile" vertex="1">
+<mxGeometry height="56" width="56" x="1137" y="462" as="geometry"/>
+</mxCell>
+<mxCell id="dbsg" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#7F7F7F;strokeWidth=1;verticalAlign=top;align=left;spacingLeft=8;fontColor=#555555;fontSize=11;fontStyle=1;" value="DB subnet group · pewma-ala-db-subnets" vertex="1">
+<mxGeometry height="195" width="870" x="495" y="790" as="geometry"/>
+</mxCell>
+<mxCell id="sgdb_a" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#DD3522;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=8;fontColor=#DD3522;fontSize=11;fontStyle=1;" value="pewma-ala-sg-db · PostgreSQL 5432 solo desde sg-app" vertex="1">
+<mxGeometry height="160" width="370" x="510" y="815" as="geometry"/>
+</mxCell>
+<mxCell id="sgdb_b" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#DD3522;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=8;fontColor=#DD3522;fontSize=11;fontStyle=1;" value="pewma-ala-sg-db · PostgreSQL 5432 solo desde sg-app" vertex="1">
+<mxGeometry height="160" width="370" x="980" y="815" as="geometry"/>
+</mxCell>
+<mxCell id="rds_a" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;fillColor=#C925D1;" value="pewma-ala-db · PRIMARIA (Multi-AZ)<br>PostgreSQL · db.t3.micro<br>gp3 20 GiB · cifrado" vertex="1">
+<mxGeometry height="56" width="56" x="667" y="840" as="geometry"/>
+</mxCell>
+<mxCell id="rds_b" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;fillColor=#C925D1;" value="pewma-ala-db · STANDBY<br>réplica síncrona en otra zona<br>conmuta sola si falla la primaria" vertex="1">
+<mxGeometry height="56" width="56" x="1137" y="840" as="geometry"/>
+</mxCell>
+<mxCell id="igw" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontSize=11;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.internet_gateway;" value="pewma-ala-igw" vertex="1">
+<mxGeometry height="50" width="50" x="390" y="282" as="geometry"/>
+</mxCell>
+<mxCell id="vpce" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.endpoints;" value="pewma-al-vpce-s3<br>Gateway Endpoint" vertex="1">
+<mxGeometry height="50" width="50" x="395" y="890" as="geometry"/>
+</mxCell>
+<mxCell id="users" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3D;strokeColor=none;dashed=0;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontSize=11;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.users;" value="Jugadores<br>(Internet)" vertex="1">
+<mxGeometry height="56" width="56" x="40" y="279" as="geometry"/>
+</mxCell>
+<mxCell id="svc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#999999;verticalAlign=top;align=left;spacingLeft=8;fontColor=#555555;fontSize=11;fontStyle=1;" value="Servicios regionales (fuera de la VPC)" vertex="1">
+<mxGeometry height="740" width="380" x="1450" y="150" as="geometry"/>
+</mxCell>
+<mxCell id="iam" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#ffffff;dashed=0;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;fillColor=#DD344C;" value="<b>IAM · LabInstanceProfile</b><br>(rol LabRole) adjunto a las instancias:<br>autoriza ② y ③ sin guardar claves" vertex="1">
+<mxGeometry height="56" width="56" x="1470" y="190" as="geometry"/>
+</mxCell>
+<mxCell id="sm" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#ffffff;dashed=0;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;fillColor=#DD344C;" value="<b>AWS Secrets Manager</b><br>Secreto administrado por RDS<br>(contraseña de postgres)<br>③ se lee al arrancar" vertex="1">
+<mxGeometry height="56" width="56" x="1470" y="424" as="geometry"/>
+</mxCell>
+<mxCell id="s3" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#ffffff;dashed=0;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;fillColor=#7AA116;" value="<b>S3 · pewma-ala-arcade</b><br>Bucket privado · versionado<br>Block Public Access · sin policy<br>② se copia el juego al arrancar" vertex="1">
+<mxGeometry height="56" width="56" x="1470" y="650" as="geometry"/>
+</mxCell>
+<mxCell id="cf" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F6F0FF;strokeColor=#8C4FFF;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=center;fontColor=#8C4FFF;fontSize=11;" value="<b>Amazon CloudFront</b><br>PROPUESTO · Mawün" vertex="1">
+<mxGeometry height="150" width="140" x="170" y="400" as="geometry"/>
+</mxCell>
+<mxCell id="cficon" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;fillColor=#8C4FFF;" value="ubicaciones de borde" vertex="1">
+<mxGeometry height="56" width="56" x="212" y="450" as="geometry"/>
+</mxCell>
+<mxCell id="e1" edge="1" parent="1" source="users" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#0066CC;fontColor=#0066CC;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="igw" value="① HTTP 80">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="e1b" edge="1" parent="1" source="igw" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#0066CC;fontColor=#0066CC;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="alb" value="">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="e1c" edge="1" parent="1" source="alb" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#0066CC;fontColor=#0066CC;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="tg" value="listener HTTP 80">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="e1d" edge="1" parent="1" source="tg" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#0066CC;fontColor=#0066CC;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.7763;entryY=0;entryDx=0;entryDy=0;" target="sgapp_a" value="">
+<mxGeometry relative="1" as="geometry">
+<Array as="points">
+<mxPoint x="880" y="380"/>
+<mxPoint x="800" y="380"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="e1e" edge="1" parent="1" source="tg" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#0066CC;fontColor=#0066CC;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.3026;entryY=0;entryDx=0;entryDy=0;" target="sgapp_b" value="">
+<mxGeometry relative="1" as="geometry">
+<Array as="points">
+<mxPoint x="980" y="380"/>
+<mxPoint x="1090" y="380"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="e6" edge="1" parent="1" source="tg" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#2E7D32;fontColor=#2E7D32;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="asg" value="⑥">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="e3" edge="1" parent="1" source="asg" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#DD344C;fontColor=#DD344C;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.228;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="sm" value="③ HTTPS 443">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="e4a" edge="1" parent="1" source="sgapp_a" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#C925D1;fontColor=#C925D1;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.9605;exitY=1;exitDx=0;exitDy=0;entryX=0.973;entryY=0;entryDx=0;entryDy=0;" target="sgdb_a" value="④ PostgreSQL 5432<br>(al arrancar)">
+<mxGeometry relative="1" x="-0.4" as="geometry"/>
+</mxCell>
+<mxCell id="e4b" edge="1" parent="1" source="sgapp_b" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#C925D1;fontColor=#C925D1;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.0921;exitY=1;exitDx=0;exitDy=0;entryX=0.973;entryY=0;entryDx=0;entryDy=0;" target="sgdb_a" value="">
+<mxGeometry relative="1" as="geometry">
+<Array as="points">
+<mxPoint x="1010" y="722"/>
+<mxPoint x="870" y="722"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="e5" edge="1" parent="1" source="sgdb_a" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#C925D1;fontColor=#C925D1;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;startArrow=classic;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="sgdb_b" value="⑤ síncrona">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="ep" edge="1" parent="1" source="vpce" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#7F7F7F;fontColor=#7F7F7F;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.6034;entryDx=0;entryDy=0;strokeWidth=1;" target="prv_a" value="">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="p1" edge="1" parent="1" source="users" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#8C4FFF;fontColor=#8C4FFF;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=8 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.52;entryDx=0;entryDy=0;" target="cf" value="">
+<mxGeometry relative="1" as="geometry">
+<Array as="points">
+<mxPoint x="68" y="478"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="p2" edge="1" parent="1" source="cf" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#8C4FFF;fontColor=#8C4FFF;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=8 4;exitX=1;exitY=0.52;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="igw" value="origen ALB (propuesto)">
+<mxGeometry relative="1" as="geometry">
+<Array as="points">
+<mxPoint x="415" y="478"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="p3" edge="1" parent="1" source="cf" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#8C4FFF;fontColor=#8C4FFF;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=8 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="s3" value="OAC · origen de los estáticos (propuesto)">
+<mxGeometry relative="1" as="geometry">
+<Array as="points">
+<mxPoint x="240" y="1085"/>
+<mxPoint x="1498" y="1085"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="legend" parent="1" style="text;html=1;whiteSpace=wrap;overflow=fill;fillColor=#FFFFFF;strokeColor=#999999;align=left;verticalAlign=top;fontSize=11;spacing=8;" value="<b>Leyenda</b><br><font color='#0066CC'><b>①</b></font> Tráfico web: jugador → IGW → ALB → target group → EC2<br><font color='#3F8624'><b>②</b></font> Copia del juego desde S3 (al arrancar)<br><font color='#DD344C'><b>③</b></font> Lectura de la contraseña en Secrets Manager (al arrancar)<br><font color='#C925D1'><b>④</b></font> PostgreSQL 5432 hacia la base (al arrancar) · <b>⑤</b> replicación síncrona<br><font color='#2E7D32'><b>⑥</b></font> Health checks del ALB y reemplazo por el Auto Scaling Group<br><font color='#8C4FFF'><b>Línea punteada</b></font> = propuesto (CloudFront) · <b>Línea continua</b> = desplegado<br><font color='#DD3522'><b>Marco rojo</b></font> = Security Group<br><i>② y ③ salen por el IGW (las instancias tienen IP pública). El endpoint de S3 está asociado solo a las tablas privadas.</i>" vertex="1">
+<mxGeometry height="200" width="520" x="150" y="1165" as="geometry"/>
+</mxCell>
+<mxCell id="matrix" parent="1" style="text;html=1;whiteSpace=wrap;overflow=fill;fillColor=#FFFFFF;strokeColor=#999999;align=left;verticalAlign=top;fontSize=11;spacing=8;" value="<b>Matriz de seguridad</b><table border='1' cellpadding='3' style='width:100%;border-collapse:collapse;font-size:11px'><tr style='background:#EEE'><th>Origen</th><th>Destino</th><th>Protocolo y puerto</th><th>Regla / autorización</th></tr><tr><td>Internet (0.0.0.0/0)</td><td>ALB pewma-al-alb</td><td>HTTP 80</td><td>pewma-al-sg-alb</td></tr><tr><td>ALB (pewma-al-sg-alb)</td><td>EC2 pewma-al-arcade</td><td>HTTP 80</td><td>pewma-al-sg-app (origen: sg-alb)</td></tr><tr><td>EC2 (pewma-al-sg-app)</td><td>RDS pewma-al-db</td><td>PostgreSQL 5432</td><td>pewma-al-sg-db (origen: sg-app)</td></tr><tr><td>EC2 (LabInstanceProfile)</td><td>S3 pewma-al-arcade</td><td>HTTPS 443</td><td>Política IAM (por el IGW)</td></tr><tr><td>EC2 (LabInstanceProfile)</td><td>Secrets Manager</td><td>HTTPS 443</td><td>IAM secretsmanager:GetSecretValue</td></tr></table>" vertex="1">
+<mxGeometry height="200" width="1170" x="700" y="1165" as="geometry"/>
+</mxCell>
+<mxCell id="9bbAYVHPDeUckq0PSOw2-1" edge="1" parent="1" style="html=1;endArrow=classic;strokeWidth=2;strokeColor=#3F8624;fontColor=#3F8624;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.86;exitDx=0;exitDy=0;" target="s3" value="② HTTPS 443">
+<mxGeometry relative="1" x="-0.8272" as="geometry">
+<Array as="points">
+<mxPoint x="920" y="120"/>
+<mxPoint x="1300" y="120"/>
+<mxPoint x="1760" y="120"/>
+<mxPoint x="1780" y="540"/>
+<mxPoint x="1498" y="540"/>
+</Array>
+<mxPoint x="920" y="280" as="sourcePoint"/>
+<mxPoint x="1020" y="348" as="targetPoint"/>
+</mxGeometry>
+</mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>
